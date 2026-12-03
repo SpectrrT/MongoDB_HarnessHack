@@ -63,7 +63,9 @@ authority. It targets Statement One (recursive harnessing) and Statement Two (lo
 ## Where things stand (after the hackathon, December 2, 2026)
 
 - The hackathon is over. Offload was one of six finalists on September 26 and won at the finals at MongoDB.local NYC on
-  September 30. The submitted code is commit `29cc391` (4:36 PM ET, September 26); nothing has been merged since.
+  September 30. The submitted code is commit `29cc391` (4:36 PM ET, September 26). Since then `main` has taken only a
+  Saturday anchor for the sample-week tests (5931ee7) and the documents written on December 2; the product code is
+  unchanged.
   `post-deadline/ci-test-fix` (897cd74) holds a one-line browser-test fix that was kept off `main` until judging ended.
 - The repo is public. `docs/05-retrospective.md` records the outcome, the history split between the two repos, the
   known issues at the final commit and what was learned. `docs/mongodb-atlas-usage.md` explains every Atlas feature in

@@ -6,7 +6,8 @@ produced it.
 ## Outcome
 
 - Submitted before the 5:00 PM ET deadline on Saturday, September 26, 2026. The submitted code is commit `29cc391`
-  (4:36 PM ET), the last commit on `main`.
+  (4:36 PM ET), the last product commit on `main`; what follows it is this write-up and a test anchor from
+  December 2.
 - Selected that evening as one of six finalists, out of an estimated 60–90 submissions (about 524 people registered).
 - Presented at MongoDB.local NYC on Wednesday, September 30 (showcase and community vote from 10 AM, main stage
   4:30–5:00 PM) and won. The finals script is in `04-finals-presentation.md`.
