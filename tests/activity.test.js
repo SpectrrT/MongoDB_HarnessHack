@@ -21,6 +21,9 @@ const embedder = {
   embedQuery: async (text) => embedText(text, 256),
 };
 const TZ = 'America/New_York';
+// The sample week is the five weekdays before `today`, and its "Weekly brief" title carries the ISO week number,
+// so the counts below hold only when all five days fall in one week: anchor on the latest Saturday.
+const sampleToday = () => { const d = new Date(); d.setDate(d.getDate() - ((d.getDay() + 1) % 7)); return d; };
 const at = (minute) => new Date(Date.UTC(2026, 8, 21, 13, 0) + minute * 60e3); // Mon Sep 21, 9:00 AM ET
 const span = (from, to, sample) => {
   const out = [];
@@ -116,7 +119,7 @@ test('computer history on MongoDB', async (t) => {
 
     await t.test('seeded evidence never increases a recorded routine or search count', async () => {
       const s = await make({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
-      const seeded = await seedSampleWeek(s, { workspace: 'me' });
+      const seeded = await seedSampleWeek(s, { workspace: 'me', today: sampleToday() });
       const rows = await s.sessions.find({ workspace: 'me' }).toArray();
       await s.sessions.insertMany(rows.map(r => ({ ...r, _id: `recorded:${r._id}`, device: 'mac', source: 'collector' })));
       const routines = await s.routines('me');
@@ -197,7 +200,7 @@ test('computer history on MongoDB', async (t) => {
 
     await t.test('routines: short stretches between breaks that recur are found; decisions stick', async () => {
       const s = await make({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
-      const seeded = await seedSampleWeek(s, { workspace: 'me', today: new Date() });
+      const seeded = await seedSampleWeek(s, { workspace: 'me', today: sampleToday() });
       assert.equal(seeded.days, 5);
       const brief = seeded.routines.find((r) => r.steps.join(' → ') === 'mail.google.com → docs.google.com → Slack');
       assert.ok(brief, 'the morning brief routine is found');
@@ -215,12 +218,12 @@ test('computer history on MongoDB', async (t) => {
       const other = again.find((r) => r._id !== brief._id);
       await s.decide('me', other._id, 'dismiss');
       assert.ok(!(await s.routines('me')).some((r) => r._id === other._id));
-      assert.deepEqual(await seedSampleWeek(s, { workspace: 'me' }), { skipped: true, existing: seeded.sessions });
+      assert.deepEqual(await seedSampleWeek(s, { workspace: 'me', today: sampleToday() }), { skipped: true, existing: seeded.sessions });
     });
 
     await t.test('search ranks by words and meaning; forget removes a range', async () => {
       const s = await make({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
-      await seedSampleWeek(s, { workspace: 'me' });
+      await seedSampleWeek(s, { workspace: 'me', today: sampleToday() });
       const found = await s.search('me', 'weekly brief doc');
       assert.equal(found.mode, 'local');
       assert.match(found.results[0].title, /Weekly brief/);
@@ -243,7 +246,7 @@ test('computer history on MongoDB', async (t) => {
       await request(off).get('/api/activity/timeline').expect(503);
 
       const s = await make({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
-      const seeded = await seedSampleWeek(s, { workspace: process.env.ACTIVITY_WORKSPACE || (await import('node:os')).userInfo().username });
+      const seeded = await seedSampleWeek(s, { workspace: process.env.ACTIVITY_WORKSPACE || (await import('node:os')).userInfo().username, today: sampleToday() });
       const api = createApp({ serveStatic: false, activity: s });
       const status = (await request(api).get('/api/activity/status').expect(200)).body;
       assert.equal(status.configured, true);
@@ -268,7 +271,7 @@ test('computer history on MongoDB', async (t) => {
     });
     await t.test('chat: the model gets matching computer history, labeled when it is sample data', async () => {
       const s = await make({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
-      await seedSampleWeek(s, { workspace: process.env.ACTIVITY_WORKSPACE || (await import('node:os')).userInfo().username });
+      await seedSampleWeek(s, { workspace: process.env.ACTIVITY_WORKSPACE || (await import('node:os')).userInfo().username, today: sampleToday() });
       const question = [{ role: 'user', text: 'When did I last work on the weekly brief?' }];
       const history = await historyContext(s, question);
       assert.match(history[0].title, /Weekly brief/);
@@ -301,7 +304,7 @@ test('computer history on MongoDB', async (t) => {
       const s = await make({ timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone });
       const me = process.env.ACTIVITY_WORKSPACE || (await import('node:os')).userInfo().username;
       assert.equal(await findFriction(s, me), null, 'no history, no finding');
-      await seedSampleWeek(s, { workspace: me });
+      await seedSampleWeek(s, { workspace: me, today: sampleToday() });
       const finding = await findFriction(s, me);
       assert.equal(finding.hour, 23);
       assert.equal(finding.days, 5);
