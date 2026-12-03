@@ -6,8 +6,8 @@ produced it.
 ## Outcome
 
 - Submitted before the 5:00 PM ET deadline on Saturday, September 26, 2026. The submitted code is commit `29cc391`
-  (4:36 PM ET), the last product commit on `main`; what follows it is this write-up and a test anchor from
-  December 2.
+  (4:36 PM ET), the last product commit on `main`; what follows it is this write-up and two test fixes, applied
+  on December 2.
 - Selected that evening as one of six finalists, out of an estimated 60–90 submissions (about 524 people registered).
 - Presented at MongoDB.local NYC on Wednesday, September 30 (showcase and community vote from 10 AM, main stage
   4:30–5:00 PM) and won. The finals script is in `04-finals-presentation.md`.
@@ -50,9 +50,10 @@ engineering example are seeded data, labeled `source: "seed"` everywhere.
 ## Known issues at the final commit
 
 - `tests/e2e/unified-sleep.spec.js` measures tab layout right after a redirect replays the screen transition, so CI
-  sometimes read 43.99998 px for a 44 px tab. The fix (wait for `main.app-content` to reach full opacity) is commit
-  `897cd74` on `post-deadline/ci-test-fix`, kept off `main` until judging ended. Setting `reducedMotion: 'reduce'` in
-  `playwright.config.js` would remove this class of failure.
+  sometimes read 43.99998 px for a 44 px tab. The fix (wait for `main.app-content` to reach full opacity) was kept on
+  `post-deadline/ci-test-fix` (`897cd74`) until judging ended and applied to `main` on December 2, after the first CI
+  run of that day failed the same way. Setting `reducedMotion: 'reduce'` in `playwright.config.js` would remove this
+  class of failure.
 - `tests/prototype-checks.test.js` (the offline isolated-browser checks) is flaky under load, about one run in four.
   On December 2, 2026, with Google Chrome 158 and Playwright 1.63 on macOS, those checks and the one idle Sleep test
   that uses the offline browser (`tests/idle-execution.test.js`, "real offline browser failure is supplied to the
