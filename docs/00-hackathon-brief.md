@@ -133,3 +133,9 @@ Google/GitHub/AWS Builder ID, no card.
 **OpenAI** — 1,250 Codex credits; code emailed to checked-in participants from 10:30 AM.
 
 **ElevenLabs** — one month Creator plan; redeem via the event Discord bot after check-in; hacker guide provided.
+
+## Outcome
+
+Offload was submitted before the 5:00 PM deadline on September 26 (final commit `29cc391`), was selected as one of
+six finalists that evening, presented at MongoDB.local NYC on September 30 and won. See
+[05-retrospective.md](05-retrospective.md).

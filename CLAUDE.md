@@ -1,8 +1,8 @@
 # Offload × REM: MongoDB "Harness Engineering & Model Wrangling" hackathon
 
-Team entry for the MongoDB × Cerebral Valley hackathon in NYC on Saturday, September 26, 2026. Submissions are due at
-**5:00 PM ET**; finalists demo at MongoDB.local NYC on Wednesday, September 30. Team: Tensae (lead), Floyd (UI),
-Ryan (durable harness and Sleep). This repo is SpectrrT/MongoDB_HarnessHack; SpectrrT/MongoDB_Harness keeps the
+Team entry for the MongoDB × Cerebral Valley hackathon in NYC on Saturday, September 26, 2026, submitted by the
+5:00 PM ET deadline; one of six finalists, presented at MongoDB.local NYC on Wednesday, September 30, and won. Team:
+Tensae (lead, REM and computer history), Floyd (UI), Ryan (durable harness and Sleep). This repo is SpectrrT/MongoDB_HarnessHack; SpectrrT/MongoDB_Harness keeps the
 earlier commit history.
 
 ## Read first (auto-imported)
@@ -11,8 +11,9 @@ earlier commit history.
 @docs/00-hackathon-brief.md
 @docs/03-rem-concept.md
 
-Read when relevant: `docs/rem-engine.md` (REM architecture, "One Sleep" and the Atlas switch), `docs/DEMO-NUMBERS.md`
-and `docs/DEMO-NUMBERS-ATLAS.md`, `docs/LOCAL-HTTPS.md`, `THIRD_PARTY.md`.
+Read when relevant: `docs/05-retrospective.md` (outcome, history, known issues), `docs/mongodb-atlas-usage.md`,
+`docs/04-finals-presentation.md`, `docs/rem-engine.md` (REM architecture, "One Sleep" and the Atlas switch),
+`docs/DEMO-NUMBERS.md` and `docs/DEMO-NUMBERS-ATLAS.md`, `docs/LOCAL-HTTPS.md`, `THIRD_PARTY.md`.
 
 ## What we're building
 
@@ -59,44 +60,22 @@ authority. It targets Statement One (recursive harnessing) and Statement Two (lo
 - Merging `ryan/jev-context`: take its side of `tests/e2e/app.spec.js` (its Sleep execution steps replace the
   Overnight tasks tab steps).
 
-## Where things stand (Sat Sep 26, about 1:45 PM ET)
+## Where things stand (after the hackathon, December 2, 2026)
 
-- Merged and green: the UI and polish pass, Floyd's transitions, ASCII landing, ChatGPT chat through the local Codex
-  CLI and SlowMode's overnight queue, REM, Ryan's durable harness, Floyd's local agent tools, image
-  attachments, Atlas workspace storage, OpenRouter chat and local HTTPS, computer history, and Ryan's REM work: REM on
-  Atlas, the REM panel (`/app/rem`), the adversarial suite, the Jev completion gate, cost per verified success and
-  LangSmith tracing.
-- Floyd's `MyName` branch is built on the old repo's history; its work reaches main as separate commits. Start new work
-  from main; merging `MyName` directly would delete `rem/` and `server/harness/`.
-- Atlas is connected. Cluster0 (MongoDB 8.0.32) has database users `Tensae` (admin), `ryan` and `floyd` (read and
-  write). `$rankFusion`, Atlas Search and Vector Search all work on it (checked through the MCP server). Databases:
-  `offload_hackathon` (harness runs, Sleep v2 memories and experiments, computer history) and `offload` (Floyd's
-  workspace storage, `MONGODB_DB`). The API server (`npm run dev`, `npm start`) loads `.env` through `server/env.js`, as
-  do the `harness:*`, `activity:*` and `rem:langsmith` scripts; `npm test` doesn't. `OFFLOAD_SKIP_ENV=1`
-  keeps the server on in-memory stores. OpenRouter is funded (hackathon credit) and its key is in Ryan's `.env`. The
-  project `.mcp.json` MongoDB server and the hosted Atlas connector are both read-only.
-- New: computer history (`server/activity/`, `/app/history`). `npm run activity:collector` records the frontmost app,
-  window and page on macOS; sessions, hybrid search and routines are aggregations on Atlas. `npm run activity:seed`
-  added a sample week to Atlas, labeled `source: "seed"` everywhere.
-- REM's agent runs on the scripted model by default. `REM_MODEL=openrouter` works (tested 1:30 PM): three real-model
-  day runs cost $0.99 in total and all three failed the completion check (a customer-name leak, missed standup items, a
-  stale blocker). The demo stays on the scripted model. Say so if a judge asks.
-- REM remains the single consolidation/evolution engine. The retired Sleep v2 cycle, memory service and worker stay
-  removed. `server/sleep/execution-*` now contains a separate assigned-task executor for isolated local drafts; it does
-  not reintroduce a second night consolidation engine. Generic versioned policy storage lives in `server/harness/policy.js`.
-- This local `ryan/jev-context` integration includes bounded transcript events, causal Jev selection, incomplete-status
-  completion gates, transactional permission validation, actual process-restart fixture recovery, native OpenRouter
-  selection, assigned draft execution and source-backed suggestions. The Sleep tabs include Next actions, Overnight
-  tasks, Memory review and Context memory. Changes have not been pushed or deployed.
-- LangSmith: `rem/trace.js` traces day runs, night phases, recall, effects and model calls when `LANGSMITH_API_KEY` is
-  set, and does nothing without it. `npm run rem:langsmith` runs the gym as two LangSmith experiments side by side.
-- First combined integration check at `281af4a`: 208 unit/API tests passed, one optional Atlas smoke skipped, all 16
-  desktop/mobile browser checks passed, production build passed. Subsequent changes require the final integration check.
-- The team has permission to use `vendor/beautiful-ui` (Tensae, Sep 26). Every shared REM route now requires local
-  transport/Host/Origin, mutations need the explicit local client header, and production mode disables that shared
-  demo API. REM_ADMIN_TOKEN alone does not make the full API a production service.
-- Submission: public repo, demo link, one-minute video, by 5:00 PM ET. All three teammates are on the repo. At 1:45 PM
-  the repo was still private (only Tensae is an admin), with no demo link or video yet.
+- The hackathon is over. Offload was one of six finalists on September 26 and won at the finals at MongoDB.local NYC on
+  September 30. The submitted code is commit `29cc391` (4:36 PM ET, September 26); nothing has been merged since.
+  `post-deadline/ci-test-fix` (897cd74) holds a one-line browser-test fix that was kept off `main` until judging ended.
+- The repo is public. `docs/05-retrospective.md` records the outcome, the history split between the two repos, the
+  known issues at the final commit and what was learned. `docs/mongodb-atlas-usage.md` explains every Atlas feature in
+  use with a plain-language glossary; `docs/04-finals-presentation.md` has the finals script and the Q&A answers.
+- Everything MongoDB-backed is dormant without a `.env` with `MONGODB_URI`. `OFFLOAD_SKIP_ENV=1` keeps the server on
+  in-memory stores and `npm test` never loads `.env`. The event cluster (Cluster0, MongoDB 8.0.32, project "Tensae
+  Harness Eng") held `offload_hackathon`, `offload`, `rem`, `rem_demo` and `offload_engineering_demo`; check that it
+  still exists before relying on it. The OpenRouter credit was hackathon-funded.
+- REM's agent runs on the scripted model by default (`REM_MODEL=openrouter` switches it). Computer history embeds with
+  a local hashing embedder unless `VOYAGE_API_KEY` is set. README "What is real" has the full table.
+- At the final commit: 463 unit tests pass (one optional Atlas test skipped), the build passes and all 102 browser
+  tests pass. `tests/prototype-checks.test.js` is flaky under load, about one run in four.
 
 ## Conventions
 

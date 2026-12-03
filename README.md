@@ -19,6 +19,11 @@ both problem statements: recursive harnessing (the harness edits its own rules, 
 long-horizon engineering (durable execution, plus memory that gets smaller and more precise as it grows, judged by hard
 metrics).
 
+Offload was one of six finalists and won at MongoDB.local NYC on September 30, 2026. The submitted code is commit
+`29cc391`. [docs/05-retrospective.md](docs/05-retrospective.md) records the outcome, the history split between the
+two team repos and the known issues; [docs/mongodb-atlas-usage.md](docs/mongodb-atlas-usage.md) explains how Offload
+uses Atlas; [docs/04-finals-presentation.md](docs/04-finals-presentation.md) has the finals script.
+
 ## Matched SDK comparisons (September 26, 2026)
 
 The homepage now shows two flat graphs using the site fonts and neutral palette. Every bar links to reproducible receipts through one methods report. These compare a configured OpenAI Agents SDK reference with Offload's context selection, using identical models, task inputs, tools and budgets within each pair.
@@ -301,6 +306,8 @@ user and database.
 
 `rem/db/schema.js` defines the indexes and the Atlas Vector Search and Atlas Search definitions (`autoEmbed` with
 voyage-4). Change streams also feed `GET /api/rem/stream` over Server-Sent Events.
+[docs/mongodb-atlas-usage.md](docs/mongodb-atlas-usage.md) walks through every Atlas feature in use, across REM,
+computer history and the durable harness, and explains the terms in plain language.
 
 One more MongoDB-backed service lives under `server/`:
 
